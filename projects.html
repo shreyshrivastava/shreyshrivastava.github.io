@@ -9,7 +9,7 @@
   <meta name="description" content="AI and machine learning projects by Shrey Shrivastava: the problem, the build and the result, with links to code and live demos.">
   <meta name="theme-color" content="#070707">
   <meta name="author" content="Shrey Shrivastava">
-  <meta name="keywords" content="Shrey Shrivastava, AI Engineer, Machine Learning, NLP, Computer Vision, AI Portfolio, Healthcare AI, Agentic AI">
+  <meta name="keywords" content="Shrey Shrivastava, AI Engineer, LLM Engineer, RAG, Machine Learning, NLP, Computer Vision, AI Portfolio, Healthcare AI, Agentic AI">
   <meta property="og:title" content="Projects | Shrey Shrivastava">
   <meta property="og:description" content="AI and machine learning projects by Shrey Shrivastava: the problem, the build and the result, with links to code and live demos.">
   <meta property="og:type" content="website">
@@ -20,11 +20,14 @@
   <link rel="canonical" href="https://shreyshrivastava.com/projects.html">
   <meta name="color-scheme" content="dark">
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&family=Geist:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=49">
+  <link rel="stylesheet" href="style.css?v=51">
 </head>
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
@@ -45,8 +48,8 @@
 <section id="projects" data-theme="ink" data-form="wave">
   <header class="wrap sec-head">
     <p class="label">Projects</p>
-    <h1 class="big split">The problem, the build and the result.</h1>
-    <p class="lede" data-r>Each project says what it set out to fix, how I built it and what came out, with links to the code and demos.</p>
+    <h1 class="big split">What each project solves, and how.</h1>
+    <p class="lede" data-r>Selected AI work, with what came out of it, the code and some live demos.</p>
   </header>
   <div class="hscroll"><div class="track"></div></div>
 </section>
@@ -54,17 +57,17 @@
   <div class="method__col">
     <p class="label">How I build</p>
     <ol class="points">
-      <li data-r><h3>Rules first, model second</h3><p>In the resume checker, the healthcare demo and the honeypot, the score or decision comes from plain rules. A model only explains or assists, so the answer is the same every run.</p></li>
-      <li data-r><h3>Limits next to results</h3><p>Each project says what it does not do. The Bhopal map shows no risk scores, the arbitrage bot places no trades, and the claim checker is not a fact-checker.</p></li>
-      <li data-r><h3>Small samples called small</h3><p>agent-ops ran 8 tasks twice each and says so. The numbers are a rough guide, not a claim.</p></li>
+      <li data-r><h3>Deterministic first</h3><p>Rules make the decision. Models explain or assist.</p></li>
+      <li data-r><h3>Evaluate and disclose</h3><p>Metrics come with datasets, sample sizes and limits.</p></li>
+      <li data-r><h3>Test before shipping</h3><p>Automated tests, CI and fallbacks around the model.</p></li>
     </ol>
   </div>
   <div class="method__col">
-    <p class="label">Learned the hard way</p>
+    <p class="label">Engineering lessons</p>
     <ol class="points">
-      <li data-r><h3>A review caught what I missed</h3><p>Before I shared agent-ops, a review found two bugs: truncated files could be written back with content missing, and command arguments could reach outside the workspace. I fixed both, with tests.</p></li>
-      <li data-r><h3>A model can fail the same way every time</h3><p>On my benchmark, no run got Indian digit grouping (₹1,23,456.78) right. Every failure was the model looping until it hit the step limit.</p></li>
-      <li data-r><h3>The big model does not fit everywhere</h3><p>My dissertation model is about 500 MB, too big for a serverless demo. The app falls back through four modes, down to plain rules, so it never crashes.</p></li>
+      <li data-r><h3>Review finds real bugs</h3><p>A pre-release review of agent-ops caught two safety bugs. Both fixed, with tests.</p></li>
+      <li data-r><h3>Study failure modes</h3><p>Every failed agent-ops benchmark run was a loop to the step limit.</p></li>
+      <li data-r><h3>Design for deployment limits</h3><p>A 500 MB BERT model required a four-tier serverless fallback.</p></li>
     </ol>
   </div>
 </section>
@@ -76,11 +79,11 @@
 <a class="next" href="experience.html"><span>Next</span><b>Experience <i aria-hidden="true">→</i></b></a>
 </main>
 
-<script src="data.js?v=8"></script>
+<script src="data.js?v=12"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="app.js?v=28"></script>
+<script src="app.js?v=31"></script>
 <script type="module" src="field.js?v=3"></script>
 </body>
 </html>

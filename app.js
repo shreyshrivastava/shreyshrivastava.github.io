@@ -58,15 +58,15 @@
   }
   const settle = () => { if (parts[here]) showPage(parts[here]); root.classList.remove('stitching'); armed = true; };
 
-  const IMPACT = ['AcademicForge', 'Bhopal Safety Intelligence', 'AI Healthcare Intel Engine', 'FallGuard AI', 'Claim Detection on Russia-Ukraine Conflict', 'Gas Cylinder Detection System', 'agent-ops', 'Agentic Honeypot System', 'Pupil Anomaly Detection', 'ATS Resume Checker', 'Academic Search Engine for Papers', 'Local Lore Generator', 'Polygon Arbitrage Bot', 'Tube Network Route Finder', 'Sentiment Analysis on Tweets', 'Car Detection System', 'CIFAR-10 Image Classification', 'COVID-19 Tracker', 'Diabetes Regression Analysis', 'Friends Character Similarity', 'Llama2 Prompt Exploration', 'Neural Network Introduction', 'Logistic Regression Iris Classification'];
-  const LIVE = ['AcademicForge', 'AI Healthcare Intel Engine', 'Bhopal Safety Intelligence', 'Claim Detection on Russia-Ukraine Conflict', 'Pupil Anomaly Detection', 'Local Lore Generator'];
+  const IMPACT = ['AcademicForge', 'Bhopal Safety Intelligence', 'AI Healthcare Intel Engine', 'FallGuard: Phone to Watch', 'Claim Detection on Russia-Ukraine Conflict', 'Website Analytics Automation', 'Gas Cylinder Detection System', 'agent-ops', 'Agentic Honeypot System', 'Pupil Anomaly Detection'];
+  const LIVE = ['AcademicForge', 'AI Healthcare Intel Engine', 'Bhopal Safety Intelligence', 'Claim Detection on Russia-Ukraine Conflict', 'Pupil Anomaly Detection'];
   const rank = t => { const i = IMPACT.indexOf(t); return i < 0 ? 999 : i; };
   const projects = [...(window.PROJECTS || [])].sort((a, b) => rank(a.title) - rank(b.title));
   const pad = n => String(n).padStart(2, '0');
 
   const links = p => {
     const src = p.github || p.publication;
-    return `<p class="links">${LIVE.includes(p.title) && p.demo ? `<a class="live" href="${esc(safe(p.demo))}" target="_blank" rel="noopener noreferrer">Try it live ↗</a>` : ''}${src ? `<a href="${esc(safe(src))}" target="_blank" rel="noopener noreferrer">Source ↗</a>` : ''}</p>`;
+    return `<p class="links">${LIVE.includes(p.title) && p.demo ? `<a class="live" href="${esc(safe(p.demo))}" target="_blank" rel="noopener noreferrer">Try it live ↗</a>` : ''}${(p.links || (src ? [{ label: 'Source', url: src }] : [])).map(l => `<a href="${esc(safe(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`).join('')}</p>`;
   };
   const story = p => `<dl class="story"><div><dt>The problem</dt><dd>${esc(p.problem)}</dd></div><div><dt>What I built</dt><dd>${esc(p.built)}</dd></div><div><dt>What came out</dt><dd>${esc(p.result)}</dd></div></dl>`;
   const media = (p, lazy) => p.video
@@ -81,7 +81,7 @@
 
   if ($('.rows')) $('.rows').innerHTML = projects.slice(5).map((p, i) => `<div class="row" data-img="${p.image ? IMG + esc(p.image) : ''}">
     <button class="row__b" aria-expanded="false" aria-controls="r${i}"><span class="row__n">${pad(i + 6)}</span><span class="row__t">${esc(p.title)}</span><span class="row__p" aria-hidden="true">+</span></button>
-    <div class="row__x" id="r${i}"><div class="row__c"><div class="row__g"><div class="media">${media(p, true)}</div><div>${story(p)}${links(p)}</div></div></div></div>
+    <div class="row__x" id="r${i}"><div class="row__c"><div class="row__g">${p.image ? `<div class="media">${media(p, true)}</div>` : ''}<div>${story(p)}${links(p)}</div></div></div></div>
   </div>`).join('');
 
   $$('.row__b').forEach(b => b.addEventListener('click', () => {
@@ -92,7 +92,7 @@
   }));
 
   // Section labels become commands typed when they scroll into view
-  const CMD = { 'About': 'whoami', 'Projects': 'ls ~/projects --sort=impact', 'How I build': 'cat how-i-build.md', 'Learned the hard way': 'cat learned-the-hard-way.md', 'All projects': 'ls ~/projects/all', 'Experience': 'git log --author=shrey', 'Education': 'cat education.txt', 'Contact': 'mail shrey' };
+  const CMD = { 'About': 'whoami', 'Projects': 'ls ~/projects --sort=impact', 'How I build': 'cat how-i-build.md', 'Engineering lessons': 'cat engineering-lessons.md', 'Awards and publication': 'cat awards.txt', 'All projects': 'ls ~/projects/all', 'Experience': 'git log --author=shrey', 'Education': 'cat education.txt', 'Contact': 'mail shrey' };
   $$('.label').forEach(l => {
     const name = l.textContent.trim(), cmd = CMD[name] || name;
     l.setAttribute('aria-label', name);

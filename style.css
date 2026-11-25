@@ -38,7 +38,7 @@ a{color:inherit}ul,ol{list-style:none;padding:0}img,video{display:block;max-widt
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:90px var(--gut) clamp(24px,3vw,44px)}
-.name{font:600 16.8vw/.86 var(--d);letter-spacing:-.025em}
+.name{font:600 15.4vw/.86 var(--d);letter-spacing:-.025em}
 .name__row{display:flex;align-items:flex-end;justify-content:space-between;overflow:hidden;padding-bottom:.06em}
 .name__t{display:block;white-space:nowrap}
 .name__side{display:flex;align-items:flex-end;gap:clamp(12px,2vw,30px);font:700 clamp(14px,1.4vw,21px)/1.2 var(--t);letter-spacing:0;padding-bottom:.5vw}
@@ -70,6 +70,7 @@ a{color:inherit}ul,ol{list-style:none;padding:0}img,video{display:block;max-widt
 .story{display:grid;gap:clamp(10px,1.6vh,18px)}
 .story dt{font-weight:700;color:var(--accent);font-size:15px}
 .story dd{margin:2px 0 0;line-height:1.45}
+.story ul{margin:0;padding-left:1.1em}.story li+li{margin-top:6px}
 @media (min-width:900px) and (prefers-reduced-motion:no-preference){
 .hscroll{overflow:hidden}
 .track{flex-direction:row;gap:0;padding:0;width:max-content;height:100svh}
@@ -112,7 +113,7 @@ a{color:inherit}ul,ol{list-style:none;padding:0}img,video{display:block;max-widt
 body{padding-bottom:66px}
 .nav{padding:14px var(--gut);-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--bg) 88%,transparent)}
 .nav nav{position:fixed;left:8px;right:8px;bottom:8px;justify-content:space-around;gap:0;background:#101613;color:#ece7dc;border-radius:99px;padding:15px 8px;font-size:13.5px;border:1px solid rgba(241,235,224,.3)}
-.name{font-size:16.6vw}
+.name{font-size:15.2vw}
 .name__side{flex-direction:row-reverse;padding-bottom:1vw}.portrait{height:27vw}.role{max-width:5em}
 .hero__foot,.method,.job,.deg,.row__g{grid-template-columns:1fr}
 .stats{grid-template-columns:1fr 1fr}
@@ -135,7 +136,7 @@ body{padding-bottom:66px}
 
 /* v7: terminal */
 .big,.huge,.name,.tagline,.scrub,.panel h3,.points h3,.row__t,.job h3,.deg h3,.dive,.has-scene .dive{letter-spacing:-.05em}
-.name{font-size:15.2vw;font-weight:600}
+.name{font-size:13.9vw;font-weight:600}
 .huge{font-size:10.8vw}
 .big{font-size:clamp(34px,5.6vw,98px);line-height:1.04}
 .scrub{font-size:clamp(26px,4.2vw,74px);line-height:1.14}
@@ -171,7 +172,7 @@ body{padding-bottom:var(--bar)}
 .cursor.on{width:42px!important;height:26px!important;margin:-13px -21px!important}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.cursor{width:10px;height:20px;margin:-10px -5px;border-radius:0}}
 @media (max-width:760px){
-.name{font-size:14.6vw}.huge{font-size:10.6vw}
+.name{font-size:13.4vw}.huge{font-size:10.6vw}
 .nav nav,.nav nav[aria-label]{justify-content:space-between;padding:0 2px;font-size:12px}
 .nav nav a{padding:0 7px}.nav nav a::before{display:none}
 .scrub{font-size:27px}
