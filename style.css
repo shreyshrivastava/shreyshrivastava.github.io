@@ -201,6 +201,14 @@ body{padding-bottom:var(--bar)}
 .has-scene .hero__right .sub{max-width:34em}
 @media (max-width:760px){.nav nav,.nav nav[aria-label]{font-size:12.5px}}
 
+/* Phones: the desktop hero scene, stacked to fit one screen. A halo keeps text apart from the moving form. */
+@media (max-width:899px) and (prefers-reduced-motion:no-preference){
+main{text-shadow:0 0 8px var(--bg),0 0 3px var(--bg)}.btn{text-shadow:none}
+.has-scene .dive{display:block;position:absolute;inset:0;margin:auto;height:max-content;padding:0 7vw;text-align:center;font:600 44px/1.05 var(--d);z-index:2}
+.has-scene .hero__right{display:block}.has-scene .hero__right .actions{margin-top:20px}
+.more{bottom:var(--bar);height:24px;font-size:11px}
+}
+
 /* Separate pages */
 @view-transition { navigation: auto; }
 .seen .loader { display: none !important; }

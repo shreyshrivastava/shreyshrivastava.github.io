@@ -129,16 +129,16 @@
   sections.forEach(s => io.observe(s));
 
   // Pager prompt: if the reader stops, tell them there is more and which way it is
-  const more = $('.more'), wide = matchMedia('(min-width:900px)');
+  const more = $('.more');
   let idle;
   const armMore = () => {
     more.classList.remove('on'); clearTimeout(idle);
     idle = setTimeout(() => {
       if (scrollY + innerHeight >= document.documentElement.scrollHeight - 40) return;
-      if (!wide.matches || calm) return;
+      if (calm) return;
       const hs = $('.hscroll'), he = $('.hero');
       const r = hs && hs.getBoundingClientRect();
-      const sideways = !!r && r.top <= 1 && r.bottom >= innerHeight - 1;
+      const sideways = !!r && innerWidth >= 900 && r.top <= 1 && r.bottom >= innerHeight - 1;
       const inHero = !!he && Math.abs(he.getBoundingClientRect().top) <= 1;
       if (!sideways && !inHero) return;
       $('.more__d').textContent = sideways ? 'scroll for next project →' : 'scroll ↓';
@@ -183,8 +183,11 @@
       .to('.name__side,.hero [data-r]', { opacity: 1, y: 0, duration: .8, ease: 'power3.out' }, '-=.8');
   }
 
+  // Phones run the same hero scene as desktop; screens too short to hold it (landscape) scroll normally
+  const roomy = '(min-width:900px), (min-height:560px)';
+
   // Hero as a scene: the name parts, the camera flies into the form, the promise appears inside it
-  gsap.matchMedia().add('(min-width:900px)', () => {
+  gsap.matchMedia().add(roomy, () => {
     if (!$('.hero')) return;
     const rows = $$('.name__row');
     document.documentElement.classList.add('has-scene');
@@ -196,6 +199,9 @@
       .to(FIELD, { dive: 1, duration: .6, ease: 'power2.inOut' }, 0)
       .to('.dive .wi', { yPercent: 0, duration: .3, stagger: .02, ease: 'power3.out' }, .3)
       .to(FIELD, { dive: 0, duration: .3, ease: 'power2.inOut' }, .85);
+    // on a narrow screen the centred promise lands on the prompt line, so the prompt leaves with the name
+    if (innerWidth < 900) gsap.to('.hero .label', { opacity: 0, scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=25%', scrub: .5 } });
+    return () => document.documentElement.classList.remove('has-scene');
   });
 
   // Pinned sideways walk through the top five
@@ -205,16 +211,8 @@
     gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '.hscroll', pin: true, scrub: .6, end: () => '+=' + (track.scrollWidth - innerWidth), invalidateOnRefresh: true } });
   });
 
-  // Phones: gentle scroll-linked depth, with nothing pinned so reading is never interrupted
+  // Phones: projects scroll downwards, each screenshot tilting up into place
   gsap.matchMedia().add('(max-width:899px)', () => {
-    if ($('.hero')) {
-      const rows = $$('.name__row');
-      gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } })
-        .to(FIELD, { dive: .35, duration: .7, ease: 'none' }, 0)
-        .to(FIELD, { dive: 0, duration: .3, ease: 'none' }, .7)
-        .to(rows[0], { xPercent: -4, duration: 1, ease: 'none' }, 0)
-        .to(rows[1], { xPercent: 4, duration: 1, ease: 'none' }, 0);
-    }
     $$('.panel .media').forEach(m => gsap.fromTo(m, { rotationX: 10, scale: .94, transformPerspective: 700, transformOrigin: '50% 100%' }, { rotationX: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: m, start: 'top 95%', end: 'top 55%', scrub: .5 } }));
   });
 

@@ -6,7 +6,7 @@ const ctx = calm ? null : canvas.getContext('2d');
 
 if (ctx) {
   const small = innerWidth < 760;
-  const N = small ? 3000 : 7000, TAU = Math.PI * 2;
+  const N = 7000, TAU = Math.PI * 2;
   const rnd = () => Math.random(), g = () => (rnd() + rnd() + rnd()) / 1.5 - 1;
   const forms = {
     knot: i => { const u = i / N * TAU, p = 2, q = 3, r = 1.55 + .62 * Math.cos(q * u), a = rnd() * TAU, t = .3 * Math.sqrt(rnd());
@@ -26,9 +26,10 @@ if (ctx) {
 
   // [opacity, x offset, scale]
   const SET = { knot: [.55, 0, 1], cloud: [.14, 0, 1], wave: [.3, 0, 1], layers: [.1, 2.6, .9], helix: [.3, 3, .9], rings: [.09, 0, 1.1], spiral: [.16, 2.8, .9], globe: [.7, 2.4, 1] };
-  if (small) { Object.values(SET).forEach(s => { s[1] = 0; s[2] *= .62; }); Object.entries({ cloud: .15, wave: .2, layers: .13, helix: .2, rings: .12, spiral: .18 }).forEach(([k, a]) => { SET[k][0] = a; SET[k][1] = 1.1; }); }
-  if (small) SET.globe[2] = .46;
-  const LIFT = small ? { knot: 1.6, globe: 2 } : { knot: .55 };
+  // Phones play the same animation: each form is only centred, resized to fit the width, and lifted in opacity if faint
+  if (small) Object.entries({ knot: .55, cloud: .22, wave: .26, layers: .45, helix: .55, rings: .32, spiral: .55, globe: .46 })
+    .forEach(([k, s]) => { SET[k] = [Math.max(SET[k][0], .22), 0, s]; });
+  const LIFT = small ? { knot: 1.2, globe: 1.5 } : { knot: .55 }; // phones: keep each form below the header
   const COLOR = { ink: '#d6b36a', bone: '#a98a45', flame: '#a98a45' };
   const RAMP = ' .:-=+*#%@';
 
@@ -38,7 +39,7 @@ if (ctx) {
     W = innerWidth; H = innerHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const fs = small ? 11 : 13;
+    const fs = small ? 8 : 13; // finer characters so the form keeps its shape on a narrow screen
     ch = fs * 1.25; ctx.font = fs + 'px "Geist Mono", ui-monospace, Menlo, monospace'; ctx.textBaseline = 'top';
     cw = ctx.measureText('M').width;
     cols = Math.ceil(W / cw); rows = Math.ceil(H / ch);
@@ -86,14 +87,13 @@ if (ctx) {
       if (c < 0 || c >= cols || w < 0 || w >= rows) continue;
       grid[w * cols + c] += 9 / d;
     }
-    const cap = small && now.al < .4 ? 4 : 9; // lighter characters behind reading text on phones
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = COLOR[F.t] || COLOR.ink; ctx.globalAlpha = now.al;
     for (let w = 0; w < rows; w++) {
       let s = '', any = false;
       for (let c = 0; c < cols; c++) {
         const v = grid[w * cols + c];
-        if (v > 0) { s += RAMP[Math.min(cap, 1 + (v * 2.2 | 0))]; any = true; } else s += ' ';
+        if (v > 0) { s += RAMP[Math.min(9, 1 + (v * (small ? 3 : 2.2) | 0))]; any = true; } else s += ' ';
       }
       if (any) ctx.fillText(s, 0, w * ch);
     }
