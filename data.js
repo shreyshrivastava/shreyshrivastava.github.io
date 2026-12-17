@@ -163,7 +163,10 @@ window.PROJECTS = [
  "problem": "After a first call books a patient in, someone still has to ring them back on day 1, 3 and 7, check who they are and hand risky cases to a person.",
  "built": "A follow-up voice assistant prototype for UK clinical pathways. It schedules calls in the 08:00 to 20:00 UK window, retries when nobody answers, verifies identity before saying anything personal, reschedules through a mock EHR and hands over with a short summary when anything looks risky.",
  "result": "On synthetic data it passes every eval gate: 100% red-flag recall on 90 items, 98.3% intent accuracy and zero duplicate bookings over 1,000 chaos runs. On an untuned paraphrase set red-flag recall drops to 25%, so it is not safe for live use yet.",
- "github": "https://github.com/shreyshrivastava/aftercall"
+ "github": "https://github.com/shreyshrivastava/aftercall",
+ "video": "assets/video/aftercall-demo.mp4",
+ "poster": "assets/video/aftercall-demo-poster.jpg",
+ "videoAlt": "AfterCall staff console with synthetic data: overview of who needs a human, the handover queue by priority, and an emergency call transcript with its P1 handover"
 },
  {
   "title": "Gas Cylinder Detection System",

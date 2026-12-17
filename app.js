@@ -58,7 +58,7 @@
   }
   const settle = () => { if (parts[here]) showPage(parts[here]); root.classList.remove('stitching'); armed = true; };
 
-  const IMPACT = ['Bina Line', 'AcademicForge', 'Bhopal Safety Intelligence', 'AI Healthcare Intel Engine', 'FallGuard: Phone to Watch', 'Claim Detection on Russia-Ukraine Conflict', 'Aftercall', 'Website Analytics Automation', 'Gas Cylinder Detection System', 'agent-ops', 'Agentic Honeypot System', 'Pupil Anomaly Detection'];
+  const IMPACT = ['Bina Line', 'Aftercall', 'AcademicForge', 'Bhopal Safety Intelligence', 'FallGuard: Phone to Watch', 'AI Healthcare Intel Engine', 'Claim Detection on Russia-Ukraine Conflict', 'Website Analytics Automation', 'Gas Cylinder Detection System', 'agent-ops', 'Agentic Honeypot System', 'Pupil Anomaly Detection'];
   const LIVE = ['AcademicForge', 'AI Healthcare Intel Engine', 'Bhopal Safety Intelligence', 'Claim Detection on Russia-Ukraine Conflict', 'Pupil Anomaly Detection'];
   const rank = t => { const i = IMPACT.indexOf(t); return i < 0 ? 999 : i; };
   const projects = [...(window.PROJECTS || [])].sort((a, b) => rank(a.title) - rank(b.title));
@@ -73,14 +73,14 @@
     ? `<video ${calm ? 'controls' : 'autoplay loop'} muted playsinline preload="metadata" poster="${esc(ROOT + p.poster)}" aria-label="${esc(p.videoAlt)}"><source src="${esc(ROOT + p.video)}" type="video/mp4"></video>`
     : `<img src="${IMG + esc(p.image)}" alt="${esc(p.imageAlt)}" ${lazy ? 'loading="lazy"' : ''} decoding="async">`;
 
-  if ($('.track')) $('.track').innerHTML = projects.slice(0, 5).map((p, i) => `<article class="panel">
-    <div class="panel__top"><span>~/projects/${esc(p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''))}</span><span>${pad(i + 1)}/05 ${esc(p.hackathon || p.tags?.[0] || '')}</span></div>
+  if ($('.track')) $('.track').innerHTML = projects.slice(0, 3).map((p, i) => `<article class="panel">
+    <div class="panel__top"><span>~/projects/${esc(p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''))}</span><span>${pad(i + 1)}/03 ${esc(p.hackathon || p.tags?.[0] || '')}</span></div>
     <h3>${esc(p.title)}</h3>
     <div class="panel__body"><div class="media">${media(p, i > 0)}</div><div class="panel__txt">${story(p)}${links(p)}</div></div>
   </article>`).join('');
 
-  if ($('.rows')) $('.rows').innerHTML = projects.slice(5).map((p, i) => `<div class="row" data-img="${p.image ? IMG + esc(p.image) : ''}">
-    <button class="row__b" aria-expanded="false" aria-controls="r${i}"><span class="row__n">${pad(i + 6)}</span><span class="row__t">${esc(p.title)}</span><span class="row__p" aria-hidden="true">+</span></button>
+  if ($('.rows')) $('.rows').innerHTML = projects.slice(3).map((p, i) => `<div class="row" data-img="${p.image ? IMG + esc(p.image) : ''}">
+    <button class="row__b" aria-expanded="false" aria-controls="r${i}"><span class="row__n">${pad(i + 4)}</span><span class="row__t">${esc(p.title)}</span><span class="row__p" aria-hidden="true">+</span></button>
     <div class="row__x" id="r${i}"><div class="row__c"><div class="row__g">${p.image ? `<div class="media">${media(p, true)}</div>` : ''}<div>${story(p)}${links(p)}</div></div></div></div>
   </div>`).join('');
 
