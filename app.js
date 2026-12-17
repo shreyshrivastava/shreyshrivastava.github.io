@@ -58,7 +58,7 @@
   }
   const settle = () => { if (parts[here]) showPage(parts[here]); root.classList.remove('stitching'); armed = true; };
 
-  const IMPACT = ['AcademicForge', 'Bhopal Safety Intelligence', 'AI Healthcare Intel Engine', 'FallGuard: Phone to Watch', 'Claim Detection on Russia-Ukraine Conflict', 'Website Analytics Automation', 'Gas Cylinder Detection System', 'agent-ops', 'Agentic Honeypot System', 'Pupil Anomaly Detection'];
+  const IMPACT = ['Bina Line', 'AcademicForge', 'Bhopal Safety Intelligence', 'AI Healthcare Intel Engine', 'FallGuard: Phone to Watch', 'Claim Detection on Russia-Ukraine Conflict', 'Aftercall', 'Website Analytics Automation', 'Gas Cylinder Detection System', 'agent-ops', 'Agentic Honeypot System', 'Pupil Anomaly Detection'];
   const LIVE = ['AcademicForge', 'AI Healthcare Intel Engine', 'Bhopal Safety Intelligence', 'Claim Detection on Russia-Ukraine Conflict', 'Pupil Anomaly Detection'];
   const rank = t => { const i = IMPACT.indexOf(t); return i < 0 ? 999 : i; };
   const projects = [...(window.PROJECTS || [])].sort((a, b) => rank(a.title) - rank(b.title));

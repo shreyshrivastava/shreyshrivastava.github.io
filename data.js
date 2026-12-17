@@ -1,4 +1,27 @@
 window.PROJECTS = [
+{
+ "title": "Bina Line",
+ "image": "binaline-staff.png",
+ "imageAlt": "Bina Line staff screen with live queues per department and emergencies on top",
+ "imageCaption": "Staff queue screen",
+ "category": "Featured",
+ "icon": "project",
+ "tags": [
+  "Voice AI",
+  "Whisper",
+  "Gemma 3",
+  "Kokoro TTS",
+  "Hindi",
+  "Docker"
+ ],
+ "problem": "Patients in Indian hospital OPDs queue for hours to register, and older people, people who find forms hard and people without a smartphone are left behind.",
+ "built": "A voice receptionist, Seva, that takes a patient's complaint in Hindi, English or Hinglish, checks for emergency signs first, sends them to the right department and gives a token with a time. Speech-to-text, the model and the voice all run on one computer in the hospital, with no internet or API keys.",
+ "result": "The Hindi speech model gets 9.1% of words wrong on 60 FLEURS recordings at 0.8 s an answer, against 40% for plain Whisper small. Rules miss 9 of 12 held-out emergencies, so it is a registration aid next to triage staff.",
+ "github": "https://github.com/shreyshrivastava/binaline",
+ "video": "assets/video/binaline-demo.mp4",
+ "poster": "assets/video/binaline-demo-poster.jpg",
+ "videoAlt": "Bina Line showcase: Seva books a token in Hindi, flags an emergency and updates the staff queue and hall TV"
+},
  {
   "title": "AcademicForge",
   "hackathon": "AMD GenAI Hackathon",
@@ -122,6 +145,26 @@ window.PROJECTS = [
   "videoAlt": "Claim Evidence Checker demo: a claim about a generator delivery comes back Supported with ranked news sources, then a power-plant claim comes back Refuted",
   "hackathon": "MSc dissertation"
  },
+ {
+ "title": "Aftercall",
+ "image": "aftercall-evals.png",
+ "imageAlt": "Aftercall evaluation report with every gate passing on synthetic data",
+ "imageCaption": "Eval gates report (synthetic data)",
+ "category": "Featured",
+ "icon": "project",
+ "tags": [
+  "Voice AI",
+  "Python",
+  "State machine",
+  "RAG",
+  "Evals",
+  "UK healthcare"
+ ],
+ "problem": "After a first call books a patient in, someone still has to ring them back on day 1, 3 and 7, check who they are and hand risky cases to a person.",
+ "built": "A follow-up voice assistant prototype for UK clinical pathways. It schedules calls in the 08:00 to 20:00 UK window, retries when nobody answers, verifies identity before saying anything personal, reschedules through a mock EHR and hands over with a short summary when anything looks risky.",
+ "result": "On synthetic data it passes every eval gate: 100% red-flag recall on 90 items, 98.3% intent accuracy and zero duplicate bookings over 1,000 chaos runs. On an untuned paraphrase set red-flag recall drops to 25%, so it is not safe for live use yet.",
+ "github": "https://github.com/shreyshrivastava/aftercall"
+},
  {
   "title": "Gas Cylinder Detection System",
   "image": "gas-cylinder-publication.png",
