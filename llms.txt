@@ -21,8 +21,9 @@
 - BTech Computer Science, Symbiosis University of Applied Sciences (May 2022, CGPA 8.2/10)
 - Diploma in Computer Science, Rajiv Gandhi Proudhyogiki Mahavidhyalaya
 
-## Awards and publication
+## Awards and honors
 
+- Selected to present at the Scaler Hackathon, top 500 of 30,000 candidates (2026): built Bina Line, a voice receptionist for Indian hospital outpatient desks
 - 1st place, Greendeck Big Data and Automation Hackathon (2022)
 - Top 25, Pitch Premier, IIT Kanpur (2017)
 - Participant, IBM BOB 2.0 Hackathon (2026): built FallGuard AI
@@ -33,6 +34,7 @@
 
 Selected projects are below. 26 projects are on GitHub: https://github.com/shreyshrivastava?tab=repositories
 
+- [Bina Line](https://github.com/shreyshrivastava/binaline): A voice receptionist, Seva, that takes a patient's complaint in Hindi, English or Hinglish, checks for emergency signs first and gives a token with a time. Speech-to-text, the model and the voice run on one computer in the hospital. Presented at the Scaler Hackathon (top 500 of 30,000).
 - [AcademicForge](https://github.com/shreyshrivastava/AcademicForge): A self-hosted research assistant. It searches arXiv and Semantic Scholar by keyword and by meaning (BM25 and BGE), then a local Gemma model drafts a research plan with citations. It scores 0.73 nDCG@10 on 300 BEIR SciFact queries and runs on Apple MLX, CUDA and ROCm. Demo: https://academicforge-demo.streamlit.app/
 - [Bhopal Safety Intelligence](https://github.com/shreyshrivastava/bhopal-crime-safety-intelligence): A map dashboard of police publications and police facilities. Every pin links back to its official source. It maps 9 publications and 48 facilities and has 21 automated tests. It gives no risk scores, because the data cannot support them. Demo: https://bhopalcrimesafety.streamlit.app/
 - [AI Healthcare Intel Engine](https://github.com/shreyshrivastava/ai-healthcare-intel-engine): A decision-support demo for triage, second opinions and drug interactions. The reasoning follows fixed rules you can read, with MiniLM embeddings as an option. I validated it on 32 synthetic patient scenarios. It runs live with tests in CI, and it is not a medical device. Demo: https://healthcare-intel-engine-shrey.streamlit.app/

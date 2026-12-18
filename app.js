@@ -7,7 +7,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   // Every page is its own HTML file. Once one has loaded, the others are attached around it so the site scrolls as one.
-  const ORDER = ['index.html', 'projects.html', 'experience.html', 'education.html', 'contact.html'];
+  const ORDER = ['index.html', 'projects.html', 'experience.html', 'education.html', 'awards.html', 'contact.html'];
   const root = document.documentElement, main = $('#content');
   const here = ORDER.indexOf(location.pathname.split('/').pop() || 'index.html');
   let parts = [], armed = false;
@@ -92,7 +92,7 @@
   }));
 
   // Section labels become commands typed when they scroll into view
-  const CMD = { 'About': 'whoami', 'Projects': 'ls ~/projects --sort=impact', 'How I build': 'cat how-i-build.md', 'Engineering lessons': 'cat engineering-lessons.md', 'Awards and publication': 'cat awards.txt', 'All projects': 'ls ~/projects/all', 'Experience': 'git log --author=shrey', 'Education': 'cat education.txt', 'Contact': 'mail shrey' };
+  const CMD = { 'About': 'whoami', 'Projects': 'ls ~/projects --sort=impact', 'How I build': 'cat how-i-build.md', 'Engineering lessons': 'cat engineering-lessons.md', 'Awards and honors': 'cat awards.txt', 'All projects': 'ls ~/projects/all', 'Experience': 'git log --author=shrey', 'Education': 'cat education.txt', 'Contact': 'mail shrey' };
   $$('.label').forEach(l => {
     const name = l.textContent.trim(), cmd = CMD[name] || name;
     l.setAttribute('aria-label', name);

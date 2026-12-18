@@ -221,3 +221,6 @@ main{text-shadow:0 0 8px var(--bg),0 0 3px var(--bg)}.btn{text-shadow:none}
 
 /* Pages attached into one continuous scroll */
 .stitching main { visibility: hidden; }
+
+/* Six nav items on a phone */
+@media (max-width:760px){.nav nav,.nav nav[aria-label]{font-size:11px;padding:0}.nav nav a{padding:0 4px}}
